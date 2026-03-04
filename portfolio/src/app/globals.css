@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --primary: #3b82f6;
+    --secondary: #64748b;
+    --accent: #8b5cf6;
+    --border: #e2e8f0;
+    --card: rgba(255, 255, 255, 0.7);
+    --card-foreground: #0f172a;
+    --ring: #3b82f6;
+  }
+
+  .dark {
+    --background: #0a0a0a;
+    --foreground: #f8fafc;
+    --primary: #4f46e5; /* Electric Indigo */
+    --secondary: #94a3b8;
+    --accent: #06b6d4; /* Cyan */
+    --border: #334155;
+    --card: rgba(15, 23, 42, 0.5); /* Deep charcoal glass */
+    --card-foreground: #f8fafc;
+    --ring: #4f46e5;
+  }
+
+  .cyberpunk {
+    --background: #fdf6e3;
+    --foreground: #111;
+    --primary: #ff003c;
+    --secondary: #000;
+    --accent: #fcee0a;
+    --border: #000;
+    --card: #fcee0a;
+    --card-foreground: #111;
+    --ring: #ff003c;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground transition-colors duration-300 antialiased;
+  }
+}
+
+/* Glassmorphism utilities */
+.glass {
+  @apply bg-card backdrop-blur-md border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+}
+
+.glass-panel {
+  @apply bg-card backdrop-blur-lg border border-white/5 shadow-xl;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  background-color: var(--primary);
+  mix-blend-mode: difference;
+  transition: transform 0.15s ease-out, width 0.2s, height 0.2s, background-color 0.2s;
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor.hovering {
+  transform: translate(-50%, -50%) scale(1.5);
+  background-color: transparent;
+  border: 2px solid var(--accent);
+}
+
+/* Magnetic Button Wrapper */
+.magnetic-wrap {
+  display: inline-block;
+  position: relative;
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
